@@ -76,6 +76,12 @@ export interface Part {
   name: string;
   abbreviation: string;
   instrument: string;
+  /**
+   * Semitones the written notes sit above the sounding (concert) pitch, for
+   * transposing instruments: 9 for alto sax, 2 for B♭ clarinet. Absent or 0
+   * means the part is written at concert pitch.
+   */
+  transpose?: number;
   staves: Staff[];
 }
 

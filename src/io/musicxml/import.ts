@@ -121,6 +121,7 @@ export function importMusicXML(xml: string): Score {
     const info = infos.get(partEl.getAttribute('id') ?? '') ?? { id: '', name: '', abbreviation: '', program: null };
     let divisions = 1;
     let staffCount = 1;
+    let writtenAbove = 0;
     const staves: StaffBuild[] = [{ clef: 'treble', voice: null, measures: [] }];
     const ensureStaves = (n: number) => {
       while (staves.length < n) staves.push({ clef: staves.length === 1 ? 'bass' : 'treble', voice: null, measures: [] });
@@ -142,6 +143,12 @@ export function importMusicXML(xml: string): Score {
               ensureStaves(st);
               while (current.length < st) current.push([]);
               while (lastNote.length < st) lastNote.push(null);
+            }
+            const transposeEl = child(el, 'transpose');
+            if (transposeEl && mi === 0) {
+              const chromatic = num(transposeEl, 'chromatic') ?? 0;
+              const octaves = num(transposeEl, 'octave-change') ?? 0;
+              writtenAbove = -(chromatic + 12 * octaves);
             }
             const key = num(child(el, 'key'), 'fifths');
             if (key !== null && fifths === null) fifths = key;
@@ -243,6 +250,7 @@ export function importMusicXML(xml: string): Score {
       name: info.name || instrument.name,
       abbreviation: info.abbreviation || (info.name ? '' : instrument.abbreviation),
       instrument: instrument.id,
+      ...(writtenAbove ? { transpose: writtenAbove } : {}),
       staves: staves.map(
         (st): Staff => ({
           id: newId(),

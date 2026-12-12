@@ -8,19 +8,30 @@ import {
   saveProject,
 } from '../../editor/files';
 import { redo, undo, useEditor } from '../../editor/store';
-import { FileIcon, InstrumentsIcon, KeyboardIcon, LogoMark, MoonIcon, RedoIcon, SunIcon, UndoIcon } from '../icons';
+import { FileIcon, InstrumentsIcon, KeyboardIcon, LibraryIcon, LogoMark, MoonIcon, RedoIcon, SunIcon, UndoIcon } from '../icons';
 
-const MENU: { label: string; hint?: string; action: () => void | Promise<void>; divider?: boolean }[] = [
-  { label: 'New score', action: newScore },
-  { label: 'Open project…', hint: 'Ctrl+O', action: openProject },
-  { label: 'Save project', hint: 'Ctrl+S', action: () => saveProject(false) },
-  { label: 'Save project as…', hint: 'Ctrl+Shift+S', action: () => saveProject(true) },
-  { label: 'Import MusicXML…', action: importMusicXMLFile, divider: true },
-  { label: 'Export MusicXML', action: exportMusicXMLFile },
-  { label: 'Export MIDI', action: exportMidiFile },
-];
+interface MenuItem {
+  label: string;
+  hint?: string;
+  action: () => void | Promise<void>;
+  divider?: boolean;
+}
 
-function FileMenu() {
+function fileMenuItems(onShowLibrary: () => void): MenuItem[] {
+  return [
+    { label: 'New score', action: newScore },
+    { label: 'Open project…', hint: 'Ctrl+O', action: openProject },
+    { label: 'Save project', hint: 'Ctrl+S', action: () => saveProject(false) },
+    { label: 'Save project as…', hint: 'Ctrl+Shift+S', action: () => saveProject(true) },
+    { label: 'Library folders…', action: onShowLibrary, divider: true },
+    { label: 'Import MusicXML…', action: importMusicXMLFile, divider: true },
+    { label: 'Export MusicXML', action: exportMusicXMLFile },
+    { label: 'Export MIDI', action: exportMidiFile },
+  ];
+}
+
+function FileMenu({ onShowLibrary }: { onShowLibrary: () => void }) {
+  const items = fileMenuItems(onShowLibrary);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -52,7 +63,7 @@ function FileMenu() {
       </button>
       {open && (
         <div className="menu-popover" role="menu">
-          {MENU.map((item) => (
+          {items.map((item) => (
             <div key={item.label}>
               {item.divider && <div className="menu-divider" role="separator" />}
               <button
@@ -80,6 +91,7 @@ export function TopBar(props: {
   onToggleTheme: () => void;
   onShowHelp: () => void;
   onShowInstruments: () => void;
+  onShowLibrary: () => void;
 }) {
   const canUndo = useEditor((s) => s.past.length > 0);
   const canRedo = useEditor((s) => s.future.length > 0);
@@ -93,7 +105,7 @@ export function TopBar(props: {
         {fileName && <span className="file-name" title={fileName}>{fileName}</span>}
       </div>
       <nav className="topbar-actions" aria-label="Main">
-        <FileMenu />
+        <FileMenu onShowLibrary={props.onShowLibrary} />
         <button type="button" className="bar-button" onClick={undo} disabled={!canUndo} title="Undo (Ctrl+Z)" aria-label="Undo">
           <UndoIcon />
         </button>
@@ -101,6 +113,10 @@ export function TopBar(props: {
           <RedoIcon />
         </button>
         <span className="bar-spacer" />
+        <button type="button" className="bar-button" onClick={props.onShowLibrary} title="Library" aria-label="Library">
+          <LibraryIcon />
+          <span className="bar-label">Library</span>
+        </button>
         <button type="button" className="bar-button" onClick={props.onShowInstruments} title="Instruments" aria-label="Instruments">
           <InstrumentsIcon />
           <span className="bar-label">Instruments</span>
