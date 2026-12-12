@@ -14,8 +14,9 @@ export interface InstrumentDef {
 }
 
 /**
- * Built-in instruments. Everything is written at concert pitch for now;
- * transposing instruments are a planned feature.
+ * Built-in instruments. Parts are written at concert pitch unless they carry
+ * a `transpose` (see Part), which is how a part written for a transposing
+ * instrument such as alto sax keeps its written pitches and still plays right.
  */
 export const INSTRUMENTS: InstrumentDef[] = [
   { id: 'piano', name: 'Piano', abbreviation: 'Pno.', clefs: ['treble', 'bass'], midiProgram: 0, family: 'keyboard' },

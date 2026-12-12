@@ -26,6 +26,12 @@ MusicXML and MIDI.
 - **Undo and redo** for every edit.
 - **Your files, locally**: save and open `.clef.json` projects, with autosave
   to browser storage on every change.
+- **Library folders**: save scores into named folders in your browser (File ▸
+  Library folders…). A built-in **Sheet music videos** folder holds *Jane!*,
+  transcribed from a scrolling clarinet score and written out for alto sax.
+- **Transposing parts**: a part can be written above its sounding pitch (alto
+  sax, B♭ clarinet), so the sheet reads right for the player while playback,
+  MIDI and MusicXML (`<transpose>`) stay in tune.
 - **MusicXML** export and import (`.musicxml`, `.xml` and compressed `.mxl`),
   plus **MIDI** export.
 - **Light and dark mode**, and a layout that works on phones and tablets.

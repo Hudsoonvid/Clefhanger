@@ -47,7 +47,8 @@ export function buildTimeline(score: Score): Timeline {
           const stillOpen = new Map<number, TimelineNote>();
           if (e.kind === 'note') {
             for (const pitch of e.pitches) {
-              const midi = pitchToMidi(pitch);
+              // Sound at concert pitch: written pitch minus the part's transposition.
+              const midi = pitchToMidi(pitch) - (part.transpose ?? 0);
               let note = open.get(midi);
               if (note) {
                 note.durationTicks += len;
