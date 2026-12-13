@@ -31,6 +31,22 @@ function gcd(a: number, b: number): number {
   return b === 0 ? a : gcd(b, a % b);
 }
 
+/** Diatonic steps spanned by 0–11 semitones (a major sixth is five steps, a minor third two). */
+const DIATONIC_OF_SEMITONES = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6];
+
+/** The <transpose> values that take a part written `above` semitones above concert pitch down to concert pitch. */
+export function transposeElement(above: number): { diatonic: number; chromatic: number; octaveChange: number } {
+  const sign = above < 0 ? -1 : 1;
+  const abs = Math.abs(above);
+  const octaves = Math.floor(abs / 12);
+  const rest = abs % 12;
+  return {
+    diatonic: -sign * DIATONIC_OF_SEMITONES[rest],
+    chromatic: -sign * rest,
+    octaveChange: -sign * octaves,
+  };
+}
+
 function hasPitch(e: MusicEvent | undefined, p: Pitch): boolean {
   return e?.kind === 'note' && e.pitches.some((q) => samePitch(p, q));
 }
@@ -96,6 +112,12 @@ export function exportMusicXML(score: Score, software = 'Clefhanger'): string {
           const num = part.staves.length > 1 ? ` number="${si + 1}"` : '';
           out.push(`        <clef${num}><sign>${c.sign}</sign><line>${c.line}</line></clef>`);
         });
+        if (part.transpose) {
+          // MusicXML states how to get from written to sounding pitch.
+          const { diatonic, chromatic, octaveChange } = transposeElement(part.transpose);
+          const octave = octaveChange ? `<octave-change>${octaveChange}</octave-change>` : '';
+          out.push(`        <transpose><diatonic>${diatonic}</diatonic><chromatic>${chromatic}</chromatic>${octave}</transpose>`);
+        }
         out.push('      </attributes>');
         if (pi === 0) {
           out.push('      <direction placement="above">');

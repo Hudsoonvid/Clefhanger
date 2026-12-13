@@ -95,7 +95,7 @@ function preview(score: Score, loc: EventLocation | null): void {
   if (!loc || state().playback === 'playing') return;
   const e = getEvent(score, loc);
   if (e?.kind !== 'note') return;
-  void playback.preview(score.parts[loc.part].instrument, e.pitches.map(pitchToMidi)).catch(() => undefined);
+  void playback.preview(score.parts[loc.part].instrument, e.pitches.map((p) => pitchToMidi(p) - (score.parts[loc.part].transpose ?? 0))).catch(() => undefined);
 }
 
 // ---------------------------------------------------------------------------

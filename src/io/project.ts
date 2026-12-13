@@ -84,6 +84,9 @@ export function parseProject(text: string): Score {
       name: String(p.name ?? ''),
       abbreviation: String(p.abbreviation ?? ''),
       instrument: getInstrument(String(p.instrument)).id,
+      ...(Number.isInteger(p.transpose) && p.transpose !== 0
+        ? { transpose: Math.max(-24, Math.min(24, p.transpose as number)) }
+        : {}),
       staves: (Array.isArray(p.staves) ? p.staves : []).map((st) => ({
         id: typeof st.id === 'string' ? st.id : newId(),
         clef: CLEFS.includes(st.clef) ? st.clef : 'treble',

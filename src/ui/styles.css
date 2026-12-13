@@ -857,3 +857,151 @@ kbd {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Library dialog
+   ------------------------------------------------------------------------ */
+.library-dialog {
+  width: min(720px, calc(100vw - 24px));
+}
+
+.library-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+  min-height: 260px;
+}
+
+.library-folders ul,
+.library-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.library-folder {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.library-folder:hover,
+.library-folder.is-active {
+  background: var(--accent-soft);
+}
+
+.library-folder.is-active {
+  border-color: var(--accent);
+}
+
+.library-count,
+.library-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.library-new,
+.library-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.library-primary {
+  margin: 0;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.library-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.library-folder-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.library-link {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+}
+
+.library-link.is-danger {
+  color: var(--danger);
+}
+
+.library-empty {
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.library-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.library-open {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  min-width: 0;
+}
+
+.library-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-save {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.library-save input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+@media (max-width: 760px) {
+  .library-body {
+    grid-template-columns: 1fr;
+  }
+}
